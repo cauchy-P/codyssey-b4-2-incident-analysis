@@ -6,7 +6,7 @@ import re
 import subprocess
 import sys
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parents[1]
 evidence = root / "evidence"
 checks = []
 
@@ -24,7 +24,7 @@ on_log = content(evidence / "deadlock-on" / "app.log")
 off_log = content(evidence / "cpu10" / "app.log")
 check("deadlock on/off logs", on_log.count("WAITING for") >= 2 and "CpuWorker" in off_log)
 check("three reports", all((root / "reports" / f"{name}.md").exists() for name in ("oom", "cpu", "deadlock")))
-probe_check = subprocess.run([sys.executable, str(root / "check_cpu_probe.py")], check=False)
+probe_check = subprocess.run([sys.executable, str(root / "tests" / "check_cpu_probe.py")], check=False)
 check("same-run CPU log evidence: spike, guard log and SIGTERM", probe_check.returncode == 0)
 signal_case = evidence / "cpu-signal-trace"
 trace = content(signal_case / "signal.log")

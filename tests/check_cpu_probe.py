@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import sys
 
-directory = Path(__file__).resolve().parent / "evidence" / "cpu-proc100-d"
+directory = Path(__file__).resolve().parents[1] / "evidence" / "cpu-proc100-d"
 log = (directory / "app.log").read_text()
 termination = (directory / "termination.txt").read_text()
 start = datetime.datetime.fromisoformat((directory / "start.txt").read_text().strip())

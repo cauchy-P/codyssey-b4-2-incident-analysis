@@ -44,7 +44,7 @@
 | §4.2 OOM | monitor.sh로 실제 메모리 증가 관측 | [관제 로그](evidence/oom-monitor-150/monitor.log)에서 작업 PID 29984의 RSS가 16,676에서 144,892 KiB로 증가 | 통과 |
 | §4.2 OOM | MemoryGuard 종료 근거 식별 | [앱 로그](evidence/oom150/app.log)와 [종료 결과](evidence/oom150/termination.txt) | 통과 |
 | §4.2 OOM | MEMORY_LIMIT 증가 후 생존 시간 증가 | [50](evidence/oom50/) 약 5초, [150](evidence/oom150/) 약 18초 | 통과 |
-| §4.3 CPU | 대상 프로세스의 CPU 급상승 식별 | [0.1초 실제 자식 PID 표본](evidence/cpu-proc100-d/proc-cpu.csv), [검증](check_cpu_probe.py) | 통과 |
+| §4.3 CPU | 대상 프로세스의 CPU 급상승 식별 | [0.1초 실제 자식 PID 표본](evidence/cpu-proc100-d/proc-cpu.csv), [검증](tests/check_cpu_probe.py) | 통과 |
 | §4.3 CPU | Watchdog 보호 종료 입증 | 임계 위반 직후 앱이 자신에게 SIGTERM을 보낸 것을 [신호 추적](evidence/cpu-signal-trace/signal.log)에서 확인. 내부 구성 요소 이름은 미확인. [보고서](reports/cpu.md) | 통과 |
 | §4.3 CPU | CPU_MAX_OCCUPY 조정 후 종료·생존 비교 | [10%](evidence/cpu10/), [100%](evidence/cpu-proc100-d/) | 통과 |
 | §4.4 Deadlock | PID 존재·CPU/MEM과 로그 정체 | [실제 관측](evidence/deadlock-on/monitor.log), [앱 로그](evidence/deadlock-on/app.log) | 통과 |
