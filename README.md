@@ -1,0 +1,36 @@
+# B4-2 장애 관측
+
+상태: **실행 증거 검증 완료**. 실제 실행을 기록하며 과제 완료를 의미하지 않는다.
+
+Ubuntu 22.04 ARM64 전용 VM에서 제공된 ARM64 바이너리를 일반 사용자로 실행했다. 각 실행의 설정·시각·앱 로그·프로세스 관측은 `evidence/`에 둔다. 관측 시간 초과로 중지한 경우 이를 종료 결과에 명시한다. VM과 바이너리는 Git에 포함하지 않는다.
+
+## 출처와 참고
+
+제공 앱은 백예진 자료에 포함된 `agent-app-leak.zip`의 ARM64 파일이다. 두 참고 자료의 장애별 보고서와 설정·앱 로그·관제 로그·결과를 나누는 증거 구조를 참고했다. 이상원 자료의 짧은 간격 CPU 표본 아이디어를 참고해 0.1초 단위의 별도 커널 시간 측정을 작성하고 실제로 실행했다. 아래 증거는 이 작업에서 직접 수집한 것이며 참고자의 실행 결과가 아니다. 바이너리를 디컴파일하지 않았다.
+
+## 보고서
+
+- [메모리 누수와 보호 종료](reports/oom.md)
+- [CPU 과점유](reports/cpu.md)
+- [교착 상태](reports/deadlock.md)
+
+학습자 본인의 설명 능력은 아직 확인하지 않았다.
+
+세 보고서에 평가 기준이 허용하는 로그 발췌를 첨부했다. CPU 보고서는 같은 실행의 작업 PID, 시각, 커널 CPU 표본, 앱 임계 위반과 SIGTERM 종료 기록을 연결한다.
+
+`python3 check_complete.py`는 세 장애 보고서와 자동으로 확인할 수 있는 원본 증거를 점검한다. 전체 제출 요구사항은 [명세 대조표](requirements-checklist.md)에서 확인한다.
+
+## 재실행과 남은 조건
+
+이 작업 디렉터리에서 아래 명령으로 기존 전용 VM과 관측 스크립트를 사용한다. 실행은 포트 15034를 사용하므로 앞선 앱이 종료된 상태에서 순서대로 실행한다. 관측 시간 초과는 앱의 자체 종료가 아니다.
+
+```bash
+export LIMA_HOME="$PWD/.lima"
+limactl start b42
+limactl copy run_case.sh observe_case.sh monitor.sh b42:/tmp/
+limactl shell b42 -- bash -lc 'bash /tmp/observe_case.sh cpu-retry 512 100 false 85'
+limactl copy -r b42:/home/hyun.guest/evidence/cpu-retry ./evidence/
+python3 check_complete.py
+```
+
+재실행 전에 제공 ARM64 바이너리가 VM의 `/tmp/agent-leak-app-arm64`에 있는지 확인하고, 없으면 제공 압축 파일에서 다시 준비한다. 제출은 이 보고서와 원본 로그가 포함된 GitHub 저장소 링크 또는 PDF를 사용한다. 제출 링크: https://github.com/cauchy-P/codyssey-b4-2-incident-analysis 새로운 실행은 별도 폴더에 보존하고 판정 로직과 보고서를 그 결과에 맞게 검토한다.

@@ -1,0 +1,1 @@
+memory=512 cpu=100 multithread=false interval=0.2s

@@ -1,0 +1,6 @@
+29880 17:01:59.952743 kill(29880, SIGTERM) = 0
+29880 17:01:59.953422 --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=29880, si_uid=501} ---
+29880 17:01:59.957292 +++ killed by SIGTERM +++
+29879 17:01:59.970753 tgkill(29879, 29879, SIGTERM) = 0
+29879 17:01:59.970830 --- SIGTERM {si_signo=SIGTERM, si_code=SI_TKILL, si_pid=29879, si_uid=501} ---
+29879 17:01:59.971000 +++ killed by SIGTERM +++

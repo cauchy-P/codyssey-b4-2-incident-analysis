@@ -1,0 +1,79 @@
+
+[2026-12-13T17:02:49+09:00]
+  29976   29972  0.0  0.0   904 R    /tmp/agent-leak-app-arm64
+
+[2026-12-13T17:02:49+09:00]
+  29976   29972  0.0  0.0   904 S    /tmp/agent-leak-app-arm64
+  29984   29976  0.0  1.1 16676 SN   /tmp/agent-leak-app-arm64
+
+[2026-12-13T17:02:50+09:00]
+  29976   29972  7.0  0.0   904 S    /tmp/agent-leak-app-arm64
+  29984   29976  1.0  1.1 16676 SN   /tmp/agent-leak-app-arm64
+
+[2026-12-13T17:02:51+09:00]
+  29976   29972  3.5  0.0   904 S    /tmp/agent-leak-app-arm64
+  29984   29976  1.0  2.8 42460 SN   /tmp/agent-leak-app-arm64
+
+[2026-12-13T17:02:52+09:00]
+  29976   29972  2.3  0.0   904 S    /tmp/agent-leak-app-arm64
+  29984   29976  0.6  2.8 42460 SN   /tmp/agent-leak-app-arm64
+
+[2026-12-13T17:02:53+09:00]
+  29976   29972  1.7  0.0   904 S    /tmp/agent-leak-app-arm64
+  29984   29976  0.5  2.8 42460 SN   /tmp/agent-leak-app-arm64
+
+[2026-12-13T17:02:54+09:00]
+  29976   29972  1.4  0.0   904 S    /tmp/agent-leak-app-arm64
+  29984   29976  0.4  2.8 42460 SN   /tmp/agent-leak-app-arm64
+
+[2026-12-13T17:02:55+09:00]
+  29976   29972  1.4  0.0   904 S    /tmp/agent-leak-app-arm64
+  29984   29976  0.6  4.5 68068 SN   /tmp/agent-leak-app-arm64
+
+[2026-12-13T17:02:56+09:00]
+  29976   29972  1.1  0.0   904 S    /tmp/agent-leak-app-arm64
+  29984   29976  0.5  4.5 68068 SN   /tmp/agent-leak-app-arm64
+
+[2026-12-13T17:02:57+09:00]
+  29976   29972  1.0  0.0   904 S    /tmp/agent-leak-app-arm64
+  29984   29976  0.4  4.5 68068 SN   /tmp/agent-leak-app-arm64
+
+[2026-12-13T17:02:57+09:00]
+  29976   29972  0.8  0.0   904 S    /tmp/agent-leak-app-arm64
+  29984   29976  0.8  6.2 93676 SN   /tmp/agent-leak-app-arm64
+
+[2026-12-13T17:02:58+09:00]
+  29976   29972  0.7  0.0   904 S    /tmp/agent-leak-app-arm64
+  29984   29976  0.7  6.2 93676 SN   /tmp/agent-leak-app-arm64
+
+[2026-12-13T17:02:59+09:00]
+  29976   29972  0.7  0.0   904 S    /tmp/agent-leak-app-arm64
+  29984   29976  0.7  6.2 93676 SN   /tmp/agent-leak-app-arm64
+
+[2026-12-13T17:03:00+09:00]
+  29976   29972  0.6  0.0   904 S    /tmp/agent-leak-app-arm64
+  29984   29976  0.8  7.6 114532 RN  /tmp/agent-leak-app-arm64
+
+[2026-12-13T17:03:01+09:00]
+  29976   29972  0.5  0.0   904 S    /tmp/agent-leak-app-arm64
+  29984   29976  0.7  7.9 119284 SN  /tmp/agent-leak-app-arm64
+
+[2026-12-13T17:03:02+09:00]
+  29976   29972  0.5  0.0   904 S    /tmp/agent-leak-app-arm64
+  29984   29976  0.6  7.9 119284 SN  /tmp/agent-leak-app-arm64
+
+[2026-12-13T17:03:03+09:00]
+  29976   29972  0.5  0.0   904 S    /tmp/agent-leak-app-arm64
+  29984   29976  0.6  7.9 119284 SN  /tmp/agent-leak-app-arm64
+
+[2026-12-13T17:03:04+09:00]
+  29976   29972  0.5  0.0   904 S    /tmp/agent-leak-app-arm64
+  29984   29976  0.8  9.6 144892 SN  /tmp/agent-leak-app-arm64
+
+[2026-12-13T17:03:05+09:00]
+  29976   29972  0.4  0.0   904 S    /tmp/agent-leak-app-arm64
+  29984   29976  0.8  9.6 144892 SN  /tmp/agent-leak-app-arm64
+
+[2026-12-13T17:03:06+09:00]
+  29976   29972  0.4  0.0   904 S    /tmp/agent-leak-app-arm64
+  29984   29976  0.7  9.6 144892 SN  /tmp/agent-leak-app-arm64

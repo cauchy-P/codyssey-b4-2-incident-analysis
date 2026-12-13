@@ -1,0 +1,39 @@
+>>> Starting Agent Boot Sequence...
+[1/6] Checking User Account               [OK]
+   ... Running as service user 'hyun' (uid=501)
+[2/6] Verifying Environment Variables     [OK]
+   ... All required Envs correct
+[3/6] Checking Required Files             [OK]
+   ... Verified 'secret.key' with correct key string.
+[4/6] Checking Port Availability          [OK]
+   ... Port 15034 is available.
+[5/6] Verifying Log Permission            [OK]
+   ... Log directory is writable: /home/hyun.guest/b42-cpu100/logs
+[6/6] Verifying Mission Environment       [OK]
+   ... MEMORY_LIMIT=512MB, CPU_MAX_OCCUPY=100%, MULTI_THREAD_ENABLE=False
+------------------------------------------------------------
+All Boot Checks Passed!
+Agent READY
+2026-12-12 15:21:30,504 [INFO] [SafetyGuard] Process priority lowered (nice=10).
+2026-12-12 15:21:30,504 [INFO] Agent listening at port 15034
+
+==================================================
+ [ Agent Initiate ] Resource Check 
+==================================================
+ [ MEMORY ] Limit: 512MB 		[ OK ]
+ [ CPU    ] Limit: 100%  		[ WARNING: Recommend Under 50% ]
+ [ THREAD ] Concurrency: False 		[ OK ]
+--------------------------------------------------
+ >>> SYSTEM STATUS: STABLE. STARTING WORKLOAD MONITORING...
+==================================================
+
+2026-12-12 15:21:32,513 [INFO] [CpuWorker] Started. Maximum CPU Limit: 100%
+2026-12-12 15:21:32,513 [INFO] [CpuWorker] Current Load: 5.00%
+2026-12-12 15:21:35,638 [INFO] [CpuWorker] Current Load: 12.38%
+2026-12-12 15:21:38,765 [INFO] [CpuWorker] Current Load: 21.15%
+2026-12-12 15:21:41,888 [INFO] [CpuWorker] Current Load: 30.90%
+2026-12-12 15:21:45,003 [INFO] [CpuWorker] Current Load: 39.60%
+2026-12-12 15:21:48,130 [INFO] [CpuWorker] Current Load: 39.91%
+2026-12-12 15:21:51,249 [INFO] [CpuWorker] Current Load: 49.44%
+2026-12-12 15:21:54,376 [INFO] [CpuWorker] Current Load: 52.62%
+2026-12-12 15:21:54,481 [CRITICAL] [CpuWorker] CPU Threshold Violated! (52.62%).

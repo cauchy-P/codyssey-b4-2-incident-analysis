@@ -1,0 +1,40 @@
+>>> Starting Agent Boot Sequence...
+[1/6] Checking User Account               [OK]
+   ... Running as service user 'hyun' (uid=501)
+[2/6] Verifying Environment Variables     [OK]
+   ... All required Envs correct
+[3/6] Checking Required Files             [OK]
+   ... Verified 'secret.key' with correct key string.
+[4/6] Checking Port Availability          [OK]
+   ... Port 15034 is available.
+[5/6] Verifying Log Permission            [OK]
+   ... Log directory is writable: /home/hyun.guest/b42-cpu-proc100-c/logs
+[6/6] Verifying Mission Environment       [OK]
+   ... MEMORY_LIMIT=512MB, CPU_MAX_OCCUPY=100%, MULTI_THREAD_ENABLE=False
+------------------------------------------------------------
+All Boot Checks Passed!
+Agent READY
+2026-12-12 19:26:12,375 [INFO] [SafetyGuard] Process priority lowered (nice=10).
+2026-12-12 19:26:12,375 [INFO] Agent listening at port 15034
+
+==================================================
+ [ Agent Initiate ] Resource Check 
+==================================================
+ [ MEMORY ] Limit: 512MB 		[ OK ]
+ [ CPU    ] Limit: 100%  		[ WARNING: Recommend Under 50% ]
+ [ THREAD ] Concurrency: False 		[ OK ]
+--------------------------------------------------
+ >>> SYSTEM STATUS: STABLE. STARTING WORKLOAD MONITORING...
+==================================================
+
+2026-12-12 19:26:14,388 [INFO] [CpuWorker] Started. Maximum CPU Limit: 100%
+2026-12-12 19:26:14,389 [INFO] [CpuWorker] Current Load: 5.00%
+2026-12-12 19:26:17,518 [INFO] [CpuWorker] Current Load: 10.27%
+2026-12-12 19:26:20,645 [INFO] [CpuWorker] Current Load: 19.57%
+2026-12-12 19:26:23,764 [INFO] [CpuWorker] Current Load: 24.79%
+2026-12-12 19:26:26,896 [INFO] [CpuWorker] Current Load: 30.82%
+2026-12-12 19:26:30,025 [INFO] [CpuWorker] Current Load: 31.15%
+2026-12-12 19:26:33,151 [INFO] [CpuWorker] Current Load: 35.83%
+2026-12-12 19:26:36,265 [INFO] [CpuWorker] Current Load: 44.67%
+2026-12-12 19:26:39,394 [INFO] [CpuWorker] Current Load: 52.27%
+2026-12-12 19:26:39,500 [CRITICAL] [CpuWorker] CPU Threshold Violated! (52.27%).
