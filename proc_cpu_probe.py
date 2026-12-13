@@ -14,7 +14,7 @@ duration = int(sys.argv[3]) if len(sys.argv) > 3 else 85
 interval = float(sys.argv[4]) if len(sys.argv) > 4 else 0.2
 if interval < 0.1:
     raise SystemExit("interval must be at least 0.1 seconds")
-output_dir = Path.home() / "evidence" / case_name
+output_dir = Path.home() / "logs" / case_name
 output_dir.mkdir(parents=True, exist_ok=False)
 (output_dir / "settings.txt").write_text(f"memory=512 cpu={cpu_limit} multithread=false interval={interval}s\n")
 ticks_per_second = os.sysconf("SC_CLK_TCK")

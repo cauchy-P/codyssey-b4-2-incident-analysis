@@ -2,7 +2,7 @@
 
 상태: **실행 증거 검증 완료**. 실제 실행을 기록하며 과제 완료를 의미하지 않는다.
 
-Ubuntu 22.04 ARM64 전용 VM에서 제공된 ARM64 바이너리를 일반 사용자로 실행했다. 각 실행의 설정·시각·앱 로그·프로세스 관측은 `evidence/`에 둔다. 관측 시간 초과로 중지한 경우 이를 종료 결과에 명시한다. VM과 바이너리는 Git에 포함하지 않는다.
+Ubuntu 22.04 ARM64 전용 VM에서 제공된 ARM64 바이너리를 일반 사용자로 실행했다. 각 실행의 설정·시각·앱 로그·프로세스 관측은 `logs/`에 둔다. 관측 시간 초과로 중지한 경우 이를 종료 결과에 명시한다. VM과 바이너리는 Git에 포함하지 않는다.
 
 ## 출처와 참고
 
@@ -29,7 +29,7 @@ export LIMA_HOME="$PWD/.lima"
 limactl start b42
 limactl copy run_case.sh observe_case.sh monitor.sh b42:/tmp/
 limactl shell b42 -- bash -lc 'bash /tmp/observe_case.sh cpu-retry 512 100 false 85'
-limactl copy -r b42:/home/hyun.guest/evidence/cpu-retry ./evidence/
+limactl copy -r b42:/home/hyun.guest/logs/cpu-retry ./logs/
 python3 tests/check_complete.py
 ```
 

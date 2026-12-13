@@ -6,7 +6,7 @@ cpu_limit=${3:?CPU limit required}
 multithread=${4:?multithread setting required}
 duration=${5:-90}
 script_dir=$(dirname "$0")
-out_dir="$HOME/evidence/$case_name"
+out_dir="$HOME/logs/$case_name"
 mkdir -p "$out_dir"
 printf 'memory=%s cpu=%s multithread=%s\n' "$memory_limit" "$cpu_limit" "$multithread" > "$out_dir/settings.txt"
 date --iso-8601=seconds > "$out_dir/start.txt"

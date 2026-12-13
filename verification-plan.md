@@ -6,17 +6,17 @@
 ## 항목 1
 
 - [ ] 항목 1-1: [OOM] 메모리 사용량이 선형적으로 증가하다가 프로세스가 강제 종료되는 패턴이 로그에 기록되어 있는가?
-  - 상태: 충족: evidence/oom-monitor-50, evidence/oom-monitor-150의 앱 로그와 monitor.sh RSS
+  - 상태: 충족: logs/oom-monitor-50, logs/oom-monitor-150의 앱 로그와 monitor.sh RSS
 - [ ] 항목 1-2: [OOM] 환경변수(MEMORY_LIMIT) 조정 후 프로세스 생존 시간이 늘어난 Before & After 비교 결과가 있는가?
-  - 상태: 충족: evidence/oom-monitor-50, evidence/oom-monitor-150 시작·종료 시각
+  - 상태: 충족: logs/oom-monitor-50, logs/oom-monitor-150 시작·종료 시각
 - [ ] 항목 1-3: [CPU] CPU 사용률이 임계치를 초과하여 프로세스가 종료되는 패턴이 로그에 기록되어 있는가?
-  - 상태: 확인: evidence/cpu-proc100-d의 0.1초 OS 측정, 임계 위반 로그 및 SIGTERM. 별도 evidence/cpu-signal-trace 실행에서 앱의 자체 SIGTERM 확인
+  - 상태: 확인: logs/cpu-proc100-d의 0.1초 OS 측정, 임계 위반 로그 및 SIGTERM. 별도 logs/cpu-signal-trace 실행에서 앱의 자체 SIGTERM 확인
 - [ ] 항목 1-4: [CPU] 환경변수(CPU_MAX_OCCUPY) 조정 후 프로세스 종료 여부/생존 시간이 변화한 Before & After 비교 결과가 있는가?
-  - 상태: 충족: evidence/cpu10, evidence/cpu100의 종료 및 경과 시간 비교
+  - 상태: 충족: logs/cpu10, logs/cpu100의 종료 및 경과 시간 비교
 - [ ] 항목 1-5: [Deadlock] 프로세스가 살아있으나(PID 존재) CPU/메모리 변화 없이 로그가 멈춘 상태를 식별했는가?
-  - 상태: 충족: evidence/deadlock-on의 PID·RSS·로그 정체
+  - 상태: 충족: logs/deadlock-on의 PID·RSS·로그 정체
 - [ ] 항목 1-6: [Deadlock] 환경변수(MULTI_THREAD_ENABLE) 조정 후 데드락 재현/회피 비교 결과가 있는가?
-  - 상태: 충족: evidence/deadlock-on 및 evidence/cpu10 비교
+  - 상태: 충족: logs/deadlock-on 및 logs/cpu10 비교
 - [ ] 항목 1-7: [Format] 3건의 리포트 모두 GitHub Issue 구조(현상 → 증거 → 원인 → 조치)를 갖추고 있는가?
   - 상태: 충족: reports 세 문서의 현상·증거·원인·조치
 - [x] 항목 1-8: [Evidence] 리포트에 PID, 로그 타임스탬프, 핵심 로그 메시지가 포함된 증거(스크린샷 또는 로그 발췌)가 첨부되어 있는가?

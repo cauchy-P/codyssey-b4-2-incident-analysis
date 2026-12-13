@@ -6,12 +6,12 @@
 
 | 시각 (한국 시간) | 로그 발췌 |
 |---|---|
-| 19:06:33.068 | `Worker-Thread-2`의 `WAITING for [Shared_Memory_A]` [앱 로그](../evidence/deadlock-on/app.log#L40) |
-| 19:06:33.071 | `Worker-Thread-1`의 `WAITING for [Socket_Pool_B]` [앱 로그](../evidence/deadlock-on/app.log#L42) |
-| 19:07:57 | PID `4201`, CPU `0.0%`, RSS `16676` KiB, 상태 `SNl` [관제 로그](../evidence/deadlock-on/monitor.log) |
+| 19:06:33.068 | `Worker-Thread-2`의 `WAITING for [Shared_Memory_A]` [앱 로그](../logs/deadlock-on/app.log#L40) |
+| 19:06:33.071 | `Worker-Thread-1`의 `WAITING for [Socket_Pool_B]` [앱 로그](../logs/deadlock-on/app.log#L42) |
+| 19:07:57 | PID `4201`, CPU `0.0%`, RSS `16676` KiB, 상태 `SNl` [관제 로그](../logs/deadlock-on/monitor.log) |
 
-메모리 512MB, CPU 10% 설정에서 [멀티스레드 활성 실행](../evidence/deadlock-on/)의 앱 로그는 두 작업자가 각각 하나의 자원을 보유한 뒤 상대 자원을 기다리는 상태를 기록했다. 마지막 대기 로그 이후 약 85초간 자식 PID 4201이 존재했고 앱 로그는 더 늘지 않았다. 관측 종료 직전 자식의 RSS는 16,676KB, CPU는 0.0%였다. 관측기가 95초 후 종료했으므로 상태 143은 앱의 자발적 종료가 아니다. 스레드 표본은 `threads.log`에 있다.
+메모리 512MB, CPU 10% 설정에서 [멀티스레드 활성 실행](../logs/deadlock-on/)의 앱 로그는 두 작업자가 각각 하나의 자원을 보유한 뒤 상대 자원을 기다리는 상태를 기록했다. 마지막 대기 로그 이후 약 85초간 자식 PID 4201이 존재했고 앱 로그는 더 늘지 않았다. 관측 종료 직전 자식의 RSS는 16,676KB, CPU는 0.0%였다. 관측기가 95초 후 종료했으므로 상태 143은 앱의 자발적 종료가 아니다. 스레드 표본은 `threads.log`에 있다.
 
 ## 원인과 조치
 
-기록된 자원 획득과 대기 관계는 상호 배제와 순환 대기를 뒷받침한다. 나머지 설정이 같은 [멀티스레드 비활성 실행](../evidence/cpu10/)은 85초간 메모리·CPU 작업 로그가 계속 생성됐고 관측기가 종료했다. 두 관찰은 해당 시간 범위에서 데드락 재현과 회피를 뒷받침한다. 근본 해결에는 락 획득 순서 통일이나 타임아웃이 필요하다.
+기록된 자원 획득과 대기 관계는 상호 배제와 순환 대기를 뒷받침한다. 나머지 설정이 같은 [멀티스레드 비활성 실행](../logs/cpu10/)은 85초간 메모리·CPU 작업 로그가 계속 생성됐고 관측기가 종료했다. 두 관찰은 해당 시간 범위에서 데드락 재현과 회피를 뒷받침한다. 근본 해결에는 락 획득 순서 통일이나 타임아웃이 필요하다.
