@@ -10,19 +10,19 @@
 
 | 한도 | 시각 (한국 시간) | 로그 발췌 |
 |---|---|---|
-| 50MB | 15:16:56.705 | `Memory limit exceeded (50MB >= 50MB)`, `Self-terminating process 2213` [앱 로그](../logs/oom50/app.log#L32) |
-| 150MB | 15:18:06.933 | `Memory limit exceeded (150MB >= 150MB)`, `Self-terminating process 2307` [앱 로그](../logs/oom150/app.log#L36) |
+| 50MB | 15:16:56.705 | `Memory limit exceeded (50MB >= 50MB)`, `Self-terminating process 2213` [앱 로그](../../logs/oom50/app.log#L32) |
+| 150MB | 15:18:06.933 | `Memory limit exceeded (150MB >= 150MB)`, `Self-terminating process 2307` [앱 로그](../../logs/oom150/app.log#L36) |
 
-- [50MB 실행](../logs/oom50/): 힙 25MB에서 50MB로 증가한 뒤 제한 초과와 종료 대상 PID를 기록한다. 시작부터 종료까지 약 5초, 종료 상태 137이다.
-- [150MB 실행](../logs/oom150/): 25MB 단위로 150MB까지 증가한 뒤 제한 초과를 기록한다. 시작부터 종료까지 약 18초, 종료 상태 137이다.
+- [50MB 실행](../../logs/oom50/): 힙 25MB에서 50MB로 증가한 뒤 제한 초과와 종료 대상 PID를 기록한다. 시작부터 종료까지 약 5초, 종료 상태 137이다.
+- [150MB 실행](../../logs/oom150/): 25MB 단위로 150MB까지 증가한 뒤 제한 초과를 기록한다. 시작부터 종료까지 약 18초, 종료 상태 137이다.
 - 각 `monitor.log`는 런처와 자식 PID의 실제 CPU, 메모리 비율과 RSS를 수집한다. 초 단위 시간 차이이므로 시간은 근사치다.
 
 2026-12-13에는 `monitor.sh`로 두 조건을 다시 관측했다. 아래 RSS는 각 작업 PID의 첫·마지막으로 기록된 표본이며 앱의 힙 수치와 별개다.
 
 | 메모리 한도 | 작업 PID | RSS 처음 → 마지막 (KiB) | 시작~종료 | 결과 |
 |---|---:|---:|---:|---|
-| 50MB | 29910 | 16,676 → 42,460 | 약 6초 | 17:02:48.758에 MemoryGuard 종료, 상태 137 [관제](../logs/oom-monitor-50/monitor.log) · [앱 로그](../logs/oom-monitor-50/app.log#L32) |
-| 150MB | 29984 | 16,676 → 144,892 | 약 17초 | 17:03:06.778에 MemoryGuard 종료, 상태 137 [관제](../logs/oom-monitor-150/monitor.log) · [앱 로그](../logs/oom-monitor-150/app.log#L36) |
+| 50MB | 29910 | 16,676 → 42,460 | 약 6초 | 17:02:48.758에 MemoryGuard 종료, 상태 137 [관제](../../logs/oom-monitor-50/monitor.log) · [앱 로그](../../logs/oom-monitor-50/app.log#L32) |
+| 150MB | 29984 | 16,676 → 144,892 | 약 17초 | 17:03:06.778에 MemoryGuard 종료, 상태 137 [관제](../../logs/oom-monitor-150/monitor.log) · [앱 로그](../../logs/oom-monitor-150/app.log#L36) |
 
 ## 원인과 조치
 
