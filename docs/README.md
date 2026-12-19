@@ -1,64 +1,42 @@
-# B4-2 장애 관측
+# B4-2 · Linux 프로세스 장애 분석
 
-상태: **실행 증거 검증 완료**. 실제 실행을 기록하며 과제 완료를 의미하지 않는다.
+Ubuntu 22.04 ARM64 VM에서 `agent-leak-app`을 실행하고, 앱 로그와 Linux 프로세스 통계를 대조해 종료와 무응답의 원인을 조사했다. 각 보고서는 **재현 조건 → 증거 → 원인 분석 → 설정 변경과 검증** 순서로 읽을 수 있다.
 
-Ubuntu 22.04 ARM64 전용 VM에서 제공된 ARM64 바이너리를 일반 사용자로 실행했다. 각 실행의 설정·시각·앱 로그·프로세스 관측은 `logs/`에 둔다. 관측 시간 초과로 중지한 경우 이를 종료 결과에 명시한다. VM과 바이너리는 Git에 포함하지 않는다.
-
-## 문서 안내
-
-- [작업 보고서](work-report.md)에서 세 실험의 조건과 결과를 비교한다.
-- [강의 자료](lesson.md)로 관측 원리를 익힌 뒤 [동료 평가 가이드](peer-review-study-guide.md)의 20개 질문을 연습한다. 직전 복습에는 [요약표](peer-review-study.md)를 사용한다.
-- [검증 계획](verification-plan.md)은 평가 항목별 확인 방법을, [명세 대조표](requirements-checklist.md)는 요구사항별 증거와 남은 한계를 정리한다.
-
-## 처음 로그를 읽을 때
-
-먼저 어떤 현상을 설명하려는지 정하고 해당 실행 폴더를 연다. 같은 설정으로 여러 번 실행했기 때문에 폴더 이름까지 기록해야 시각과 PID를 다시 찾을 수 있다.
-
-| 확인할 질문 | 함께 읽을 기록 | 판단할 때 주의할 점 |
+| 장애 | 관측 결과 | 판단할 때 구분할 것 |
 |---|---|---|
-| 한도를 올린 뒤 얼마나 더 실행됐는가? | [50MB](../logs/oom-monitor-50/)와 [150MB](../logs/oom-monitor-150/)의 설정과 시작·종료 시각 | 같은 날 같은 방법으로 수집한 두 실행을 비교한다. |
-| CPU가 오른 순간에 앱도 반응했는가? | [짧은 구간 표본](../logs/cpu-proc100-d/proc-cpu.csv)과 [앱 로그](../logs/cpu-proc100-d/app.log) | CSV의 첫 열은 시작 후 경과 초다. 앱의 시계 시각과 비교하려면 시작 시각에 더한다. |
-| 실행 중인 작업이 실제로 진전됐는가? | [대기 로그](../logs/deadlock-on/app.log)와 [스레드 기록](../logs/deadlock-on/threads.log) | PID가 남아 있어도 처리 완료 기록이 늘지 않을 수 있다. 마지막으로 확보한 자원과 다음 요청을 찾는다. |
+| [메모리 증가와 보호 종료](reports/oom.md) | 한도를 50MB에서 150MB로 올리자 약 6초에서 17초로 생존 시간이 늘었다. | 앱의 힙 한도와 OS가 측정한 RSS |
+| [CPU 급상승과 SIGTERM](reports/cpu.md) | 작업 PID 1401에서 58.26%를 관측한 직후 앱이 임계 위반을 기록했다. | 설정값, 앱 내부 부하, 커널 CPU 시간으로 계산한 사용률 |
+| [스레드 교착](reports/deadlock.md) | 마지막 대기 로그 이후 약 85초간 PID가 남았지만 작업이 진행되지 않았다. | 프로세스 생존과 실제 작업 진행 여부 |
 
-예를 들어 [cpu10](../logs/cpu10/)에서는 `settings.txt`로 조건을 확인하고 `app.log` 끝에서 작업이 이어졌는지 본다. 마지막으로 `termination.txt`를 읽으면 85초 뒤 관측기가 중지했다는 사실을 알 수 있다. 이 순서로 읽으면 종료 코드 143을 앱의 장애로 오해하지 않는다.
+## 저장소에서 바로 검증하기
 
-## 출처와 참고
-
-제공 앱은 백예진 자료에 포함된 `agent-app-leak.zip`의 ARM64 파일이다. 두 참고 자료의 장애별 보고서와 설정·앱 로그·관제 로그·결과를 나누는 증거 구조를 참고했다. 이상원 자료의 짧은 간격 CPU 표본 아이디어를 참고해 0.1초 단위의 별도 커널 시간 측정을 작성하고 실제로 실행했다. 아래 증거는 이 작업에서 직접 수집한 것이며 참고자의 실행 결과가 아니다. 바이너리를 디컴파일하지 않았다.
-
-## 보고서
-
-- [메모리 누수와 보호 종료](reports/oom.md)
-- [CPU 과점유](reports/cpu.md)
-- [교착 상태](reports/deadlock.md)
-
-학습자 본인의 설명 능력은 아직 확인하지 않았다.
-
-세 보고서에 평가 기준이 허용하는 로그 발췌를 첨부했다. CPU 보고서는 같은 실행의 작업 PID, 시각, 커널 CPU 표본, 앱 임계 위반과 SIGTERM 종료 기록을 연결한다.
-
-`python3 tests/check_complete.py`는 세 장애 보고서와 자동으로 확인할 수 있는 원본 증거를 점검한다. 전체 제출 요구사항은 [명세 대조표](requirements-checklist.md)에서 확인한다.
-
-## 재실행과 남은 조건
-
-이 작업 디렉터리에서 아래 명령으로 기존 전용 VM과 관측 스크립트를 사용한다. 실행은 포트 15034를 사용하므로 앞선 앱이 종료된 상태에서 순서대로 실행한다. 관측 시간 초과는 앱의 자체 종료가 아니다.
+[제출 저장소](https://github.com/cauchy-P/codyssey-b4-2-incident-analysis) 루트에서 실행한다. 아래 명령은 저장된 기록만 읽으므로 VM이나 앱 바이너리가 필요 없다.
 
 ```bash
-export LIMA_HOME="$PWD/.lima"
-limactl start b42
-limactl copy run_case.sh observe_case.sh monitor.sh b42:/tmp/
-limactl shell b42 -- bash -lc 'bash /tmp/observe_case.sh cpu-retry 512 100 false 85'
-limactl copy -r b42:/home/hyun.guest/logs/cpu-retry ./logs/
 python3 tests/check_complete.py
+for run in cpu10 cpu100; do
+  echo "$run"
+  cat "logs/$run/settings.txt" "logs/$run/termination.txt"
+  tail -n 3 "logs/$run/app.log"
+done
 ```
 
-위 예시는 일반 관제 실행이다. 0.1초 CPU 표본이 필요하면 앞선 실행이 끝난 뒤 다음 명령을 사용한다. 두 방식 모두 새 실행 이름을 사용한다. 일반 관측기는 같은 이름을 재사용하면 일부 파일을 덮어쓰고 관제 로그에는 이어 쓴다.
+두 실행 모두 종료 상태가 143이다. `cpu10`에는 관측 시간 초과가, `cpu100`에는 기한 전 종료와 앱의 임계 위반이 기록돼 있다. 이 차이를 확인한 다음 [CPU 보고서](reports/cpu.md)에서 실제 신호 발신자를 어떻게 검증했는지 살펴본다.
 
-```bash
-limactl copy proc_cpu_probe.py b42:/tmp/
-limactl shell b42 -- bash -lc 'chmod +x /tmp/run_case.sh && python3 /tmp/proc_cpu_probe.py cpu-short-retry 100 85 0.1'
-limactl copy -r b42:/home/hyun.guest/logs/cpu-short-retry ./logs/
-```
+## 목적별 문서
 
-자동 검사는 기존 사례 이름을 사용하므로 새 결과는 [가이드](peer-review-study-guide.md)의 경로를 바꿔 직접 대조한다.
+| 목적 | 먼저 볼 문서 | 다음 단계 |
+|---|---|---|
+| 직접 실험을 재현한다 | [작업 보고서](work-report.md) | VM 준비, 스크립트 인수, 로그 수집 경로를 확인한다. |
+| 수치가 예상과 다르다 | [측정값 해석](lesson.md) | PID, 단위, 표본 간격을 점검하고 원본과 대조한다. |
+| 제출 요건을 검토한다 | [명세 대조표](requirements-checklist.md) | 각 요건을 뒷받침하는 파일과 확인 한계를 찾는다. |
+| 동료 평가를 준비한다 | [실습 요약](peer-review-study.md) | 명령을 실행한 뒤 [20개 원문 질문](peer-review-study-guide.md)에 답해 본다. |
+| 동료 평가를 진행한다 | [검증표](verification-plan.md) | 같은 번호의 질문과 원본을 열고 답변의 근거를 확인한다. |
 
-재실행 전에 제공 ARM64 바이너리가 VM의 `/tmp/agent-leak-app-arm64`에 있는지 확인하고, 없으면 제공 압축 파일에서 다시 준비한다. 제출은 이 보고서와 원본 로그가 포함된 GitHub 저장소 링크 또는 PDF를 사용한다. 제출 링크: https://github.com/cauchy-P/codyssey-b4-2-incident-analysis 새로운 실행은 별도 폴더에 보존하고 판정 로직과 보고서를 그 결과에 맞게 검토한다.
+## 기록을 인용할 때
+
+`logs/` 아래 한 폴더가 한 번의 실행이다. 같은 설정으로 재실행해도 PID와 시각은 바뀐다. 비교할 때는 폴더명과 작업 PID를 함께 제시한다. 시각은 한국 시간이며 `proc-cpu.csv`의 첫 열만 시작 후 경과 초다.
+
+## 환경과 출처
+
+백예진 자료의 `agent-app-leak.zip`에서 제공된 ARM64 바이너리를 일반 사용자로 실행했다. 백예진·이상원 자료의 장애별 보고서와 실행별 기록 방식을 참고했고, 이상원 자료의 짧은 CPU 표본 아이디어를 바탕으로 별도 측정기를 작성했다. 수치와 로그는 이 실험에서 직접 수집했다. 바이너리 디컴파일 없이 실행 중의 동작을 관찰했다. VM과 제공 바이너리는 저장소에 포함하지 않았다.
